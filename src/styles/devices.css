@@ -1,0 +1,52 @@
+.stage {
+  --spare: max(0px, 100svh - 56.25rem);
+  --stage: calc(clamp(10rem, 39svh, 32rem) + 0.35 * var(--spare));
+  --size: 0.78;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-block: calc(0.75rem + 0.08 * var(--spare)) calc(1.25rem + 0.08 * var(--spare));
+}
+
+.device {
+  position: relative;
+  width: calc(min(100%, var(--stage) * var(--ratio)) * var(--size));
+  aspect-ratio: var(--ratio);
+  filter: drop-shadow(0 1.25rem 1.5rem rgb(0 0 0 / 0.4));
+}
+
+.zoom {
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: none;
+  cursor: zoom-in;
+  transition: width 0.4s var(--ease);
+}
+
+.zoom img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.zoom[aria-expanded='true'] {
+  width: max(min(100%, var(--stage) * var(--ratio)) * var(--size), min(100%, var(--room) * var(--ratio)));
+}
+
+.steam-deck {
+  --ratio: 1600 / 629;
+}
+
+.monitor {
+  --ratio: 1200 / 860;
+}
+
+.apple-devices {
+  --ratio: 2020 / 1374;
+}
+
+.switches {
+  --ratio: 2400 / 1134;
+}

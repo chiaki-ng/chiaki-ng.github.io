@@ -1,0 +1,101 @@
+.prose .footnote {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.license-text,
+.permissions {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.license-text .verbatim {
+  padding-left: 1.25rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.prose.wide {
+  width: min(100%, 72rem);
+}
+
+.prose .people {
+  display: grid;
+  margin-top: 1rem;
+  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.prose .people li {
+  margin: 0;
+}
+
+.people a {
+  display: grid;
+  height: 100%;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  column-gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: rgb(9 16 26 / 0.55);
+  text-decoration: none;
+}
+
+.people a:hover {
+  border-color: var(--lime);
+}
+
+.people img {
+  grid-row: span 2;
+  border-radius: 50%;
+  background: var(--field);
+}
+
+.people strong {
+  align-self: end;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.people span {
+  color: var(--secondary);
+  font-size: 0.8125rem;
+}
+
+.prose {
+  align-self: flex-start;
+}
+
+.prose h3 {
+  margin: 2rem 0 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.prose p,
+.prose ul {
+  margin: 0.5rem 0 0;
+  color: var(--secondary);
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.25rem;
+}
+
+.prose a {
+  color: var(--foreground);
+}
+
+.prose a:hover {
+  color: var(--lime);
+}

@@ -1,0 +1,17 @@
+---
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  kind: string;
+  picture: ImageMetadata;
+  alt: string;
+}
+
+const { kind, picture, alt } = Astro.props;
+---
+
+<div class="stage">
+  <button class:list={['device zoom', kind]} type="button" aria-expanded="false">
+    <img src={picture.src} alt={`${alt}, enlarge`} width={picture.width} height={picture.height} />
+  </button>
+</div>

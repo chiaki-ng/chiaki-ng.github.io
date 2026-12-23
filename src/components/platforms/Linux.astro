@@ -1,0 +1,19 @@
+---
+import steamDeck from '../../devices/steam-deck.webp';
+import Badge from '../Badge.astro';
+import DevicePicture from '../DevicePicture.astro';
+import Guide from '../Guide.astro';
+import TerminalBadge from '../TerminalBadge.astro';
+import { links, platforms } from '../../platforms';
+---
+
+<article class="platform" id="linux" aria-label={platforms.linux}>
+  <DevicePicture kind="steam-deck" picture={steamDeck} alt="chiaki-ng home screen on a Steam Deck" />
+  <code>flatpak install -y io.github.streetpea.Chiaki4deck</code>
+  <p class="actions">
+    <Badge store="flathub" href={links.flathub} note="Flatpak" />
+    <TerminalBadge note="Flatpak" />
+    <Badge store="github" href={links.chiakiReleases} note="AppImage" />
+    <Guide name="setup" href={links.setupGuide} />
+  </p>
+</article>

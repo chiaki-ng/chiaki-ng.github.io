@@ -1,0 +1,33 @@
+---
+import apple from '../../devices/apple.webp';
+import AppStoreBadge from '../AppStoreBadge.astro';
+import Badge from '../Badge.astro';
+import Card from '../Card.astro';
+import DevicePicture from '../DevicePicture.astro';
+import Guide from '../Guide.astro';
+import TerminalBadge from '../TerminalBadge.astro';
+import { links, platforms } from '../../platforms';
+---
+
+<article class="platform" id="apple" aria-label={platforms.apple}>
+  <DevicePicture kind="apple-devices" picture={apple} alt="chiaki-ng home screens on a MacBook Pro, iPad and iPhone" />
+  <div class="paths">
+    <Card id="apple-standalone" title="Standalone">
+      <p class="note">macOS 15 or later on Apple Silicon</p>
+      <code>brew install --cask streetpea/streetpea/chiaki-ng</code>
+      <p class="actions">
+        <Badge store="github" href={links.chiakiReleases} label="Download from GitHub, Mac version" />
+        <TerminalBadge />
+        <Guide name="setup" href={links.setupGuide} />
+      </p>
+    </Card>
+    <Card id="apple-store" title="App Store">
+      <p class="note">iPadOS, iOS or macOS 26 or later</p>
+      <p>macOS in <span class="beta">Beta</span> and awaiting review.</p>
+      <p class="actions">
+        <AppStoreBadge href={links.appStore} />
+        <Guide name="Apple" href={links.appleGuide} />
+      </p>
+    </Card>
+  </div>
+</article>

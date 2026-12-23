@@ -1,0 +1,17 @@
+---
+import terminal from '../artwork/terminal.svg?url';
+import Option from './Option.astro';
+
+interface Props {
+  note?: string;
+}
+
+const { note } = Astro.props;
+---
+
+<Option note={note} hidden>
+  <button class="badge terminal" type="button" aria-expanded="false" hidden={!note}>
+    <img src={terminal} alt="" width="28" height="28" />
+    <span>Install in <strong>Terminal</strong></span>
+  </button>
+</Option>

@@ -1,0 +1,27 @@
+---
+import { platforms } from '../platforms';
+import Apple from './platforms/Apple.astro';
+import Linux from './platforms/Linux.astro';
+import Switch from './platforms/Switch.astro';
+import Windows from './platforms/Windows.astro';
+---
+
+<section class="view" id="devices" aria-labelledby="devices-title">
+  <div class="content chooser">
+    <h2 id="devices-title" tabindex="-1">Pick your platform</h2>
+    <div class="picker">
+      <div class="highlight" aria-hidden="true"></div>
+      {Object.entries(platforms).map(([id, name]) => <a href={`#${id}`}>{name}</a>)}
+    </div>
+    <div class="platforms">
+      <Linux />
+      <Windows />
+      <Apple />
+      <Switch />
+    </div>
+  </div>
+  <footer>
+    Only download chiaki-ng from the sources on this page. Other sites, such as
+    <span class="nowrap">chiaki-ng.com</span>, are not affiliated with or run by this project.
+  </footer>
+</section>

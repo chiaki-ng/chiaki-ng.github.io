@@ -1,0 +1,23 @@
+---
+import Page from '../layouts/Page.astro';
+import Contributors from '../components/Contributors.astro';
+import Devices from '../components/Devices.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import Header from '../components/Header.astro';
+import Home from '../components/Home.astro';
+import License from '../components/License.astro';
+import Notice from '../components/Notice.astro';
+---
+
+<Page>
+  <div class="ambient" aria-hidden="true"><canvas id="ambient"></canvas></div>
+  <Header />
+  <main>
+    <Home />
+    <Devices />
+    <Disclaimer />
+    <License />
+    <Contributors />
+  </main>
+  <Notice />
+</Page>

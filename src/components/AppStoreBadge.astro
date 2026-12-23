@@ -1,0 +1,13 @@
+---
+import badge from '../artwork/app-store.svg?url';
+
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a class="badge official" href={href} target="_blank" rel="noopener"
+  ><img src={badge} alt="Download on the App Store" width="144" height="48" /></a
+>

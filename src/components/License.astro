@@ -1,0 +1,45 @@
+---
+import source from '../../LICENSE?raw';
+import { licenseBlocks } from '../licenseBlocks';
+---
+
+<section class="view" id="license" aria-labelledby="license-title">
+  <div class="content prose">
+    <h2 id="license-title" tabindex="-1">GNU Affero General Public License v3</h2>
+    <p class="footnote">
+      * Reproduced from the
+      <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">GNU website</a>
+    </p>
+    <div class="license-text">
+      {
+        licenseBlocks(source).map(({ kind, text }) =>
+          kind === 'heading' ? <h3>{text}</h3> : <p class:list={{ verbatim: kind === 'verbatim' }}>{text}</p>,
+        )
+      }
+    </div>
+    <section class="permissions">
+      <h3>Additional permissions from chiaki-ng</h3>
+      <p>These are not part of the GNU text. chiaki-ng adds them under section 7 of the license.</p>
+      <h3>OpenSSL</h3>
+      <p>
+        If you modify this program, or any covered work, by linking or combining it with the OpenSSL project's
+        OpenSSL library (or a modified version of that library), containing parts covered by the terms of the
+        OpenSSL or SSLeay licenses, the Free Software Foundation grants you additional permission to convey the
+        resulting work. Corresponding Source for a non-source form of such a combination shall include the
+        source code for the parts of OpenSSL used as well as that of the covered work.
+      </p>
+      <h3>Application stores, for chiaki-ng for Apple</h3>
+      <p>
+        The copyright holders of chiaki-ng grant you additional permission to convey the covered work in object
+        code form through an application store or similar distribution service, such as the Apple App Store and
+        TestFlight, that requires the work to be distributed subject to the service's own terms of service,
+        usage rules, technical protection measures or limits on the devices or accounts on which it may be
+        installed, even where those terms would otherwise be further restrictions under sections 7 and 10 of
+        this License. This permission applies only to distribution through such a service; it does not permit
+        any other restriction, and every recipient keeps all rights this License grants, including the right to
+        receive the Corresponding Source of the conveyed version at no charge under this License with these same
+        additional permissions.
+      </p>
+    </section>
+  </div>
+</section>

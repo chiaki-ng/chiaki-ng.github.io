@@ -1,0 +1,50 @@
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+  padding-inline: var(--gutter);
+}
+
+.dock {
+  width: 6rem;
+  aspect-ratio: 2044 / 1215;
+}
+
+.social {
+  display: flex;
+  gap: 0.25rem;
+  margin-right: -0.5rem;
+}
+
+.social a {
+  display: grid;
+  padding: 0.5rem;
+  border-radius: 50%;
+  color: var(--foreground);
+}
+
+.social a:hover {
+  color: var(--lime);
+}
+
+.social svg {
+  width: 2rem;
+  height: 2rem;
+  fill: currentColor;
+}
+
+@media (max-width: 30rem) {
+  .social {
+    gap: 0;
+  }
+
+  .social a {
+    padding: 0.375rem;
+  }
+
+  .social svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}

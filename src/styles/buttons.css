@@ -1,0 +1,69 @@
+.actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.button {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--panel);
+  color: var(--foreground);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--secondary);
+}
+
+.quiet {
+  padding: 0.75rem 1rem;
+  color: var(--secondary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.guide {
+  display: flex;
+  height: 3rem;
+  align-items: center;
+  margin-inline: 0.25rem;
+  padding-inline: 1rem;
+  border-radius: 0.75rem;
+  background: var(--lime);
+  color: var(--navy);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.guide:hover {
+  background: color-mix(in srgb, var(--lime), white 25%);
+}
+
+.quiet:hover {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.quiet:hover {
+  color: var(--foreground);
+}
+
+.primary {
+  border-color: transparent;
+  background: var(--lime);
+  color: var(--navy);
+}
+
+.primary:hover {
+  border-color: transparent;
+  background: #dbe94a;
+}

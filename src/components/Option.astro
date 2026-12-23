@@ -1,0 +1,19 @@
+---
+interface Props {
+  note?: string;
+  hidden?: boolean;
+}
+
+const { note, hidden = false } = Astro.props;
+---
+
+{
+  note ? (
+    <span class="option" hidden={hidden}>
+      <span class="note">{note}</span>
+      <slot />
+    </span>
+  ) : (
+    <slot />
+  )
+}

@@ -1,0 +1,10 @@
+---
+interface Props {
+  name: string;
+  href: string;
+}
+
+const { name, href } = Astro.props;
+---
+
+<a class="guide" href={href} target="_blank" rel="noopener">Read the {name} guide</a>

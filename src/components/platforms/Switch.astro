@@ -1,0 +1,46 @@
+---
+import switches from '../../devices/switches.webp';
+import Badge from '../Badge.astro';
+import Card from '../Card.astro';
+import DevicePicture from '../DevicePicture.astro';
+import Guide from '../Guide.astro';
+import { links, platforms } from '../../platforms';
+---
+
+<article class="platform" id="switch" aria-label={platforms.switch}>
+  <DevicePicture kind="switches" picture={switches} alt="chiaki-ng home screens on a Switch 2 and a Switch" />
+  <p>Akira brings chiaki-ng to Switch consoles that run homebrew.</p>
+  <div class="paths">
+    <Card id="switch-1-title" title="Switch (NX)">
+      <p>For Switch V1 (Erista), V2 (Mariko), Lite and OLED running Atmosphère</p>
+      <p class="actions">
+        <Badge store="github" href={links.akiraReleases} label="Download from GitHub, Switch version" note="Latest version" />
+        <Badge
+          store="hb-app-store"
+          href={links.homebrewAppStore}
+          label="Download from HB App Store, the Homebrew App Store. Updates may be delayed"
+          note="May be delayed"
+        />
+        <Guide name="Akira" href={links.akiraGuide} />
+      </p>
+    </Card>
+    <Card id="switch-2-title" title="Switch 2 (Ounce)">
+      <p>For Switch 2 running kaiHEN</p>
+      <p class="actions">
+        <Badge
+          store="github"
+          href={links.akiraOunceReleases}
+          label="Download from GitHub, Switch 2 version"
+          note="Latest version"
+        />
+        <Badge
+          store="hpak"
+          href={links.hpak}
+          label="Get it with hpak, a package manager for Switch 2"
+          note="On your console"
+        />
+        <Guide name="Akira" href={links.akiraGuide} />
+      </p>
+    </Card>
+  </div>
+</article>

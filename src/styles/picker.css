@@ -1,0 +1,89 @@
+.app #devices {
+  flex-direction: column;
+}
+
+#devices footer {
+  margin-top: auto;
+}
+
+.chooser {
+  flex: none;
+  width: 100%;
+  padding-top: calc(1.5rem + 0.14 * max(0px, 100svh - 56.25rem));
+  padding-bottom: 0.75rem;
+  text-align: center;
+}
+
+.picker {
+  position: relative;
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.picker a {
+  position: relative;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  color: var(--secondary);
+  font-weight: 550;
+  text-decoration: none;
+  transition: color 0.28s var(--ease);
+}
+
+.picker a:hover {
+  color: var(--foreground);
+}
+
+.picker a[aria-current] {
+  color: var(--navy);
+}
+
+.highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 2rem;
+  background: var(--lime);
+}
+
+.highlight.gliding {
+  transition:
+    transform 0.4s var(--ease),
+    width 0.4s var(--ease),
+    height 0.4s var(--ease);
+}
+
+.platforms {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 0.5rem;
+}
+
+.platform {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-margin-top: 100svh;
+}
+
+.app .platform {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.28s var(--ease),
+    visibility 0s 0.2s;
+}
+
+.app .platform.active {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.1s, 0.1s, 0s;
+}

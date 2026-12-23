@@ -1,0 +1,76 @@
+:root {
+  --base: #0e1621;
+  --veil: #11161f;
+  --foreground: #f3f7f6;
+  --secondary: #abb9c3;
+  --panel: rgb(16 24 32 / 0.72);
+  --line: rgb(211 236 248 / 0.2);
+  --field: rgb(32 49 63 / 0.8);
+  --link: #7accf3;
+  --lime: #cddc28;
+  --navy: #152d4f;
+  --blue-glow: 0.36;
+  --lime-glow: 0.1;
+  --mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+  --gutter: max(1.25rem, 3vw);
+  --header: 5.5rem;
+  --ease: cubic-bezier(0.3, 0, 0.1, 1);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--base);
+}
+
+body {
+  color: var(--foreground);
+  font: 400 1.0625rem/1.5 'Archivo Variable', system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  container-type: size;
+  pointer-events: none;
+}
+
+.ambient::before,
+.ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.ambient::before {
+  background:
+    radial-gradient(circle 65cqmax at 95% 12%, rgb(204 222 26 / var(--lime-glow)), rgb(204 222 26 / 0)),
+    radial-gradient(circle 85cqmax at 5% 82%, rgb(41 89 122 / var(--blue-glow)), rgb(41 89 122 / 0)), var(--base);
+}
+
+.ambient::after {
+  background: linear-gradient(90deg, transparent, var(--veil), transparent);
+  opacity: 0.45;
+}
+
+.ambient canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}

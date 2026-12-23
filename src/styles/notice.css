@@ -1,0 +1,57 @@
+.notice {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 2rem var(--gutter);
+  border: 0;
+  overflow: auto;
+  background: rgb(10 17 27 / 0.94);
+  backdrop-filter: blur(1.5rem);
+  color: var(--foreground);
+  text-align: center;
+  opacity: 0;
+  transition:
+    opacity 0.28s var(--ease),
+    display 0.28s allow-discrete,
+    overlay 0.28s allow-discrete;
+}
+
+.notice[open] {
+  display: grid;
+  opacity: 1;
+}
+
+@starting-style {
+  .notice[open] {
+    opacity: 0;
+  }
+}
+
+.notice::backdrop {
+  background: none;
+}
+
+.notice form {
+  max-width: 40rem;
+  margin: auto;
+}
+
+.notice h2 {
+  margin: 0;
+  font-size: clamp(1.375rem, 1rem + 1.6vw, 2rem);
+}
+
+.notice p {
+  margin: 1.25rem 0 2rem;
+  color: var(--secondary);
+  font-size: 1.0625rem;
+  text-wrap: balance;
+}
+
+.notice button {
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}

@@ -1,0 +1,67 @@
+---
+import { ContributorList } from '../ContributorList';
+import type { Groups } from '../ContributorList';
+import { coreContributorsPage, leadMaintainers, originalDeveloper, projects } from '../projects';
+
+const sections = [
+  { id: 'lead', title: 'Lead Maintainer' },
+  { id: 'core', title: 'Core Contributors' },
+  { id: 'everyone', title: 'Contributors' },
+] as const;
+
+const contributors = new ContributorList(
+  projects,
+  { lead: leadMaintainers, core: [originalDeveloper] },
+  coreContributorsPage,
+  process.env.GITHUB_TOKEN,
+);
+
+let groups: Groups | undefined;
+try {
+  groups = await contributors.load();
+} catch (error) {
+  if (process.env.CI) {
+    throw error;
+  }
+  console.warn(`Contributors are missing from this local build: ${error}`);
+}
+
+const picture = (avatar: string) => {
+  const address = new URL(avatar);
+  address.searchParams.set('s', '96');
+  return address.href;
+};
+---
+
+<section class="view" id="contributors" aria-labelledby="contributors-title">
+  <div class="content prose wide">
+    <h2 id="contributors-title" tabindex="-1">Contributors</h2>
+    <p>Contributors to the chiaki-ng project across all repositories</p>
+    {
+      groups ? (
+        sections
+          .filter(({ id }) => groups[id].length)
+          .map(({ id, title }) => (
+            <section data-group={id}>
+              <h3>{title}</h3>
+              <ul class="people">
+                {groups[id].map(({ login, avatar, profile, projects }) => (
+                  <li>
+                    <a href={profile} target="_blank" rel="noopener">
+                      <img src={picture(avatar)} alt="" width="44" height="44" loading="lazy" />
+                      <strong>{login}</strong>
+                      <span>{login === originalDeveloper ? 'Original Chiaki developer' : projects.join(', ')}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))
+      ) : (
+        <p>
+          <a href="https://github.com/chiaki-ng" target="_blank" rel="noopener">See the projects on GitHub</a>
+        </p>
+      )
+    }
+  </div>
+</section>

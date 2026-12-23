@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/archivo';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/base.css';
+import '../styles/header.css';
+import '../styles/layout.css';
+import '../styles/logo.css';
+import '../styles/buttons.css';
+import '../styles/pages.css';
+import '../styles/notice.css';
+import '../styles/picker.css';
+import '../styles/devices.css';
+import '../styles/cards.css';
+import '../styles/badges.css';
+import '../styles/terminal.css';
+import '../styles/responsive.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>chiaki-ng: Open Source Remote Play for everyone</title>
+    <meta
+      name="description"
+      content="Free, open source PS5 and PS4 Remote Play for Linux, Steam Deck, Windows, macOS, iPhone, iPad and Nintendo Switch."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0e1621" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://chiaki-ng.github.io/" />
+    <meta property="og:title" content="chiaki-ng: Open Source Remote Play for everyone" />
+    <meta property="og:description" content="Stream your PS5 or PS4 to the devices you already own." />
+    <meta property="og:image" content="https://chiaki-ng.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://chiaki-ng.github.io/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      document.documentElement.classList.add('app');
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

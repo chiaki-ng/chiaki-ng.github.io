@@ -1,0 +1,85 @@
+.badge {
+  display: flex;
+  min-width: 9rem;
+  height: 3rem;
+  align-items: center;
+  gap: 0.625rem;
+  margin-inline: 0.25rem;
+  padding-inline: 0.75rem 0.875rem;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 0.75rem;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.1;
+  text-align: left;
+  text-decoration: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.badge:hover {
+  border-color: rgb(255 255 255 / 0.5);
+}
+
+.github {
+  background: #24292f;
+}
+
+.terminal {
+  background: var(--navy);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hb-app-store {
+  background: #2e264a;
+}
+
+.hpak {
+  background: #0a3a52;
+}
+
+.hb-app-store img,
+.hpak img {
+  border-radius: 0.375rem;
+}
+
+.flathub {
+  background: #2c6ab5;
+}
+
+.badge strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.option {
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+}
+
+.actions:has(.option) {
+  align-items: flex-end;
+}
+
+.badge.official {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+.badge.official img {
+  width: auto;
+  height: 100%;
+}
+
+.paths .path .actions {
+  margin-top: auto;
+  padding-top: 0.75rem;
+}

@@ -1,0 +1,31 @@
+---
+import flathub from '../artwork/flathub.svg?url';
+import github from '../artwork/github.svg?url';
+import hbAppStore from '../artwork/hb-app-store.webp?url';
+import hpak from '../artwork/hpak.webp?url';
+import Option from './Option.astro';
+
+const stores = {
+  flathub: { name: 'Flathub', icon: flathub, action: 'Download from' },
+  github: { name: 'GitHub', icon: github, action: 'Download from' },
+  'hb-app-store': { name: 'HB App Store', icon: hbAppStore, action: 'Download from' },
+  hpak: { name: 'hpak', icon: hpak, action: 'Get it with' },
+};
+
+interface Props {
+  store: keyof typeof stores;
+  href: string;
+  label?: string;
+  note?: string;
+}
+
+const { store, href, label, note } = Astro.props;
+const { name, icon, action } = stores[store];
+---
+
+<Option note={note}>
+  <a class:list={['badge', store]} href={href} target="_blank" rel="noopener" aria-label={label}>
+    <img src={icon} alt="" width="28" height="28" />
+    <span>{action} <strong>{name}</strong></span>
+  </a>
+</Option>
