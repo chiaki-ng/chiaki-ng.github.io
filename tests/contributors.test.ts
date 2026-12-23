@@ -1,6 +1,7 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { ContributorList } from '../src/ContributorList';
 import type { Account } from '../src/ContributorList';
+import { GitHub } from '../src/GitHub';
 
 const account = (login: string, contributions: number, type = 'User'): Account => ({
   login,
@@ -65,7 +66,7 @@ test('every page of every project is loaded once, with the token sent only to th
       ? Response.json([account('grace', 2)])
       : Response.json([account('ada', 9)], { headers: { link: '<https://api.github.com/more?page=2>; rel="next"' } });
   });
-  const list = new ContributorList([{ name: 'One', repository: 'a/one' }], { lead: ['ada'], core: [] }, 'https://docs.test/', 'secret');
+  const list = new ContributorList([{ name: 'One', repository: 'a/one' }], { lead: ['ada'], core: [] }, 'https://docs.test/', new GitHub('secret'));
   const groups = await list.load();
   await list.load();
   expect(groups.lead.map(({ login }) => login)).toEqual(['ada']);
@@ -80,5 +81,5 @@ test('one failed project fails the whole list instead of leaving people out', as
     url.includes('a/two') ? new Response('', { status: 403 }) : Response.json([account('ada', 9)]),
   );
   const projects = ['one', 'two'].map((name) => ({ name, repository: `a/${name}` }));
-  await expect(new ContributorList(projects, { lead: [], core: [] }, 'https://docs.test/').load()).rejects.toThrow('403');
+  await expect(new ContributorList(projects, { lead: [], core: [] }, 'https://docs.test/', new GitHub()).load()).rejects.toThrow('403');
 });

@@ -4,12 +4,13 @@ import Option from './Option.astro';
 
 interface Props {
   note?: string;
+  version?: string;
 }
 
-const { note } = Astro.props;
+const { note, version } = Astro.props;
 ---
 
-<Option note={note} hidden>
+<Option note={note} version={version} hidden>
   <button class="badge terminal" type="button" aria-expanded="false" hidden={!note}>
     <img src={terminal} alt="" width="28" height="28" />
     <span>Install in <strong>Terminal</strong></span>

@@ -6,7 +6,9 @@ import Card from '../Card.astro';
 import DevicePicture from '../DevicePicture.astro';
 import Guide from '../Guide.astro';
 import TerminalBadge from '../TerminalBadge.astro';
+import WeeklyBadge from '../WeeklyBadge.astro';
 import { links, platforms } from '../../platforms';
+import { versions } from '../../versions';
 ---
 
 <article class="platform" id="apple" aria-label={platforms.apple}>
@@ -16,8 +18,15 @@ import { links, platforms } from '../../platforms';
       <p class="note">macOS 15 or later on Apple Silicon</p>
       <code>brew install --cask streetpea/streetpea/chiaki-ng</code>
       <p class="actions">
-        <Badge store="github" href={links.chiakiReleases} label="Download from GitHub, Mac version" />
-        <TerminalBadge />
+        <Badge
+          store="github"
+          href={links.chiakiReleases}
+          label="Download from GitHub, Mac version"
+          version={versions.chiaki?.stable}
+          candidate={versions.chiaki?.candidate}
+        />
+        <TerminalBadge note="Homebrew" version={versions.homebrew} />
+        <WeeklyBadge build={versions.chiaki?.weekly} platform="mac" />
         <Guide name="setup" href={links.setupGuide} />
       </p>
     </Card>
@@ -25,7 +34,7 @@ import { links, platforms } from '../../platforms';
       <p class="note">iPadOS, iOS or macOS 26 or later</p>
       <p>macOS in <span class="beta">Beta</span> and awaiting review.</p>
       <p class="actions">
-        <AppStoreBadge href={links.appStore} />
+        <AppStoreBadge href={links.appStore} note="iPhone and iPad" version={versions.appStore} />
         <Guide name="Apple" href={links.appleGuide} />
       </p>
     </Card>

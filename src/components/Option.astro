@@ -1,16 +1,28 @@
 ---
+import type { Candidate } from '../GitHub';
+
 interface Props {
   note?: string;
+  version?: string;
+  candidate?: Candidate;
   hidden?: boolean;
 }
 
-const { note, hidden = false } = Astro.props;
+const { note, version, candidate, hidden = false } = Astro.props;
 ---
 
 {
-  note ? (
+  note || version ? (
     <span class="option" hidden={hidden}>
-      <span class="note">{note}</span>
+      <span class="caption">
+        {note && <span class="note">{note}</span>}
+        {version && <span class="version">{version}</span>}
+        {candidate && (
+          <a class="version candidate" href={candidate.href} target="_blank" rel="noopener" title="Release candidate, for testing">
+            {candidate.version}
+          </a>
+        )}
+      </span>
       <slot />
     </span>
   ) : (

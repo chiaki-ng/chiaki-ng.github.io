@@ -3,6 +3,7 @@ import flathub from '../artwork/flathub.svg?url';
 import github from '../artwork/github.svg?url';
 import hbAppStore from '../artwork/hb-app-store.webp?url';
 import hpak from '../artwork/hpak.webp?url';
+import type { Candidate } from '../GitHub';
 import Option from './Option.astro';
 
 const stores = {
@@ -17,13 +18,15 @@ interface Props {
   href: string;
   label?: string;
   note?: string;
+  version?: string;
+  candidate?: Candidate;
 }
 
-const { store, href, label, note } = Astro.props;
+const { store, href, label, note, version, candidate } = Astro.props;
 const { name, icon, action } = stores[store];
 ---
 
-<Option note={note}>
+<Option note={note} version={version} candidate={candidate}>
   <a class:list={['badge', store]} href={href} target="_blank" rel="noopener" aria-label={label}>
     <img src={icon} alt="" width="28" height="28" />
     <span>{action} <strong>{name}</strong></span>

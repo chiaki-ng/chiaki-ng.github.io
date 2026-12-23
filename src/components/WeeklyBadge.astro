@@ -1,0 +1,32 @@
+---
+import type { Weekly } from '../GitHub';
+import Badge from './Badge.astro';
+
+const downloads = {
+  linux: { name: 'Linux', file: /\.AppImage|\.flatpak$/ },
+  windows: { name: 'Windows', file: /win.*\.(exe|zip)$/i },
+  mac: { name: 'Mac', file: /\.dmg$|mac/i },
+};
+
+interface Props {
+  build?: Weekly;
+  platform: keyof typeof downloads;
+}
+
+const { build, platform } = Astro.props;
+const { name, file } = downloads[platform];
+const files = build?.files.filter((entry) => file.test(entry)) ?? [];
+const armOnly = platform === 'windows' && files.every((entry) => /arm64/i.test(entry));
+---
+
+{
+  build && files.length > 0 && (
+    <Badge
+      store="github"
+      href={build.href}
+      label={`Download the weekly test build from GitHub, ${name} version`}
+      note={armOnly ? 'Weekly, Arm only' : 'Weekly'}
+      version={build.date}
+    />
+  )
+}

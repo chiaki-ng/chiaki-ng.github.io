@@ -1,6 +1,7 @@
 ---
 import { ContributorList } from '../ContributorList';
 import type { Groups } from '../ContributorList';
+import { GitHub } from '../GitHub';
 import { coreContributorsPage, leadMaintainers, originalDeveloper, projects } from '../projects';
 
 const sections = [
@@ -13,7 +14,7 @@ const contributors = new ContributorList(
   projects,
   { lead: leadMaintainers, core: [originalDeveloper] },
   coreContributorsPage,
-  process.env.GITHUB_TOKEN,
+  new GitHub(process.env.GITHUB_TOKEN),
 );
 
 let groups: Groups | undefined;

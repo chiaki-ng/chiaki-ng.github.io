@@ -63,6 +63,42 @@
   gap: 0.375rem;
 }
 
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.375rem;
+}
+
+.path .caption .note {
+  margin-top: 0;
+}
+
+.version {
+  padding: 0.0625rem 0.375rem;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 0.375rem;
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-variant-ligatures: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.candidate {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.candidate:hover {
+  background: #fff;
+}
+
 .actions:has(.option) {
   align-items: flex-end;
 }

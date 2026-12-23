@@ -4,16 +4,19 @@ import Badge from '../Badge.astro';
 import DevicePicture from '../DevicePicture.astro';
 import Guide from '../Guide.astro';
 import TerminalBadge from '../TerminalBadge.astro';
+import WeeklyBadge from '../WeeklyBadge.astro';
 import { links, platforms } from '../../platforms';
+import { versions } from '../../versions';
 ---
 
 <article class="platform" id="linux" aria-label={platforms.linux}>
   <DevicePicture kind="steam-deck" picture={steamDeck} alt="chiaki-ng home screen on a Steam Deck" />
   <code>flatpak install -y io.github.streetpea.Chiaki4deck</code>
   <p class="actions">
-    <Badge store="flathub" href={links.flathub} note="Flatpak" />
-    <TerminalBadge note="Flatpak" />
-    <Badge store="github" href={links.chiakiReleases} note="AppImage" />
+    <Badge store="flathub" href={links.flathub} note="Flatpak" version={versions.flathub} />
+    <TerminalBadge note="Flatpak" version={versions.flathub} />
+    <Badge store="github" href={links.chiakiReleases} note="AppImage" version={versions.chiaki?.stable} candidate={versions.chiaki?.candidate} />
+    <WeeklyBadge build={versions.chiaki?.weekly} platform="linux" />
     <Guide name="setup" href={links.setupGuide} />
   </p>
 </article>

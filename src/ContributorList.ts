@@ -1,3 +1,5 @@
+import type { GitHub } from './GitHub';
+
 export interface Project {
   name: string;
   repository: string;
@@ -37,7 +39,7 @@ export class ContributorList {
     private readonly projects: Project[],
     private readonly team: Team,
     private readonly corePage: string,
-    private readonly token?: string,
+    private readonly github: GitHub,
   ) {}
 
   static merge(sources: { project: string; accounts: Account[] }[]): Contributor[] {
@@ -95,7 +97,7 @@ export class ContributorList {
 
   private async fetchGroups(): Promise<Groups> {
     const [page, sources] = await Promise.all([
-      this.request(this.corePage).then((response) => response.text()),
+      this.github.request(this.corePage).then((response) => response.text()),
       Promise.all(
         this.projects.map(async ({ name, repository }) => ({ project: name, accounts: await this.fetchAccounts(repository) })),
       ),
@@ -108,24 +110,12 @@ export class ContributorList {
 
   private async fetchAccounts(repository: string): Promise<Account[]> {
     const accounts: Account[] = [];
-    const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
-    if (this.token) {
-      headers.Authorization = `Bearer ${this.token}`;
-    }
     let next: string | undefined = `https://api.github.com/repos/${repository}/contributors?per_page=100`;
     while (next) {
-      const response = await this.request(next, headers);
+      const response = await this.github.request(next);
       accounts.push(...((await response.json()) as Account[]));
       next = /<([^>]+)>; rel="next"/.exec(response.headers.get('link') ?? '')?.[1];
     }
     return accounts;
-  }
-
-  private async request(url: string, headers: Record<string, string> = {}): Promise<Response> {
-    const response = await fetch(url, { headers, signal: AbortSignal.timeout(20_000) });
-    if (!response.ok) {
-      throw new Error(`${url} answered ${response.status}`);
-    }
-    return response;
   }
 }

@@ -4,15 +4,25 @@ import Badge from '../Badge.astro';
 import DevicePicture from '../DevicePicture.astro';
 import Guide from '../Guide.astro';
 import TerminalBadge from '../TerminalBadge.astro';
+import WeeklyBadge from '../WeeklyBadge.astro';
 import { links, platforms } from '../../platforms';
+import { versions } from '../../versions';
 ---
 
 <article class="platform" id="windows" aria-label={platforms.windows}>
   <DevicePicture kind="monitor" picture={windows} alt="chiaki-ng home screen on a Windows PC" />
   <code>winget install --id=StreetPea.chiaki-ng -e</code>
   <p class="actions">
-    <Badge store="github" href={links.chiakiReleases} label="Download from GitHub, Windows version" note="Installer/Portable" />
-    <TerminalBadge note="Winget" />
+    <Badge
+      store="github"
+      href={links.chiakiReleases}
+      label="Download from GitHub, Windows version"
+      note="Installer/Portable"
+      version={versions.chiaki?.stable}
+      candidate={versions.chiaki?.candidate}
+    />
+    <TerminalBadge note="Winget" version={versions.winget} />
+    <WeeklyBadge build={versions.chiaki?.weekly} platform="windows" />
     <Guide name="setup" href={links.setupGuide} />
   </p>
 </article>
