@@ -17,10 +17,18 @@
     }
   },
   "akira": {
-    "stable": "v1.1.0"
+    "stable": "v1.1.0",
+    "candidate": {
+      "version": "v1.2.0-rc.1",
+      "href": "https://github.com/chiaki-ng/akira/releases/tag/v1.2.0-rc.1"
+    }
   },
   "akiraOunce": {
-    "stable": "v1.1.0"
+    "stable": "v1.1.0",
+    "candidate": {
+      "version": "v1.2.0-rc.1",
+      "href": "https://github.com/chiaki-ng/akira-ounce/releases/tag/v1.2.0-rc.1"
+    }
   },
   "appStore": "v2.0.0",
   "flathub": "v1.10.1",
