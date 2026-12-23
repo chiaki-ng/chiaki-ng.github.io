@@ -33,7 +33,6 @@ export interface Versions {
 
 export class GitHub {
   private static readonly order = new Intl.Collator('en', { numeric: true });
-  private static readonly day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
   constructor(private readonly token?: string) {}
 
@@ -62,9 +61,9 @@ export class GitHub {
       .toSorted((a, b) => b.published_at.localeCompare(a.published_at));
     if (build) {
       versions.weekly = {
-        date: GitHub.day.format(new Date(build.published_at)),
+        date: build.published_at.slice(0, 10).replaceAll('-', ''),
         href: build.html_url,
-        files: build.assets.map(({ name }) => name),
+        files: build.assets.map(({ name }) => name).sort(),
       };
     }
     return versions;

@@ -1,6 +1,7 @@
 ---
 import steamDeck from '../../devices/steam-deck.webp';
 import Badge from '../Badge.astro';
+import CandidateBadge from '../CandidateBadge.astro';
 import DevicePicture from '../DevicePicture.astro';
 import Guide from '../Guide.astro';
 import TerminalBadge from '../TerminalBadge.astro';
@@ -15,7 +16,8 @@ import { versions } from '../../versions';
   <p class="actions">
     <Badge store="flathub" href={links.flathub} note="Flatpak" version={versions.flathub} />
     <TerminalBadge note="Flatpak" version={versions.flathub} />
-    <Badge store="github" href={links.chiakiReleases} note="AppImage" version={versions.chiaki?.stable} candidate={versions.chiaki?.candidate} />
+    <Badge store="github" href={links.chiakiReleases} note="AppImage" version={versions.chiaki?.stable} />
+    <CandidateBadge release={versions.chiaki?.candidate} platform="Linux" />
     <WeeklyBadge build={versions.chiaki?.weekly} platform="linux" />
     <Guide name="setup" href={links.setupGuide} />
   </p>

@@ -3,14 +3,13 @@ import flathub from '../artwork/flathub.svg?url';
 import github from '../artwork/github.svg?url';
 import hbAppStore from '../artwork/hb-app-store.webp?url';
 import hpak from '../artwork/hpak.webp?url';
-import type { Candidate } from '../GitHub';
 import Option from './Option.astro';
 
 const stores = {
-  flathub: { name: 'Flathub', icon: flathub, action: 'Download from' },
-  github: { name: 'GitHub', icon: github, action: 'Download from' },
-  'hb-app-store': { name: 'HB App Store', icon: hbAppStore, action: 'Download from' },
-  hpak: { name: 'hpak', icon: hpak, action: 'Get it with' },
+  flathub: { name: 'Flathub', icon: flathub, action: 'Download from', short: 'Get from' },
+  github: { name: 'GitHub', icon: github, action: 'Download from', short: 'Get from' },
+  'hb-app-store': { name: 'HB App Store', icon: hbAppStore, action: 'Download from', short: 'Get from' },
+  hpak: { name: 'hpak', icon: hpak, action: 'Get it with', short: 'Get with' },
 };
 
 interface Props {
@@ -19,16 +18,25 @@ interface Props {
   label?: string;
   note?: string;
   version?: string;
-  candidate?: Candidate;
 }
 
-const { store, href, label, note, version, candidate } = Astro.props;
-const { name, icon, action } = stores[store];
+const { store, href, label, note, version } = Astro.props;
+const { name, icon, action, short } = stores[store];
 ---
 
-<Option note={note} version={version} candidate={candidate}>
+<Option note={note}>
   <a class:list={['badge', store]} href={href} target="_blank" rel="noopener" aria-label={label}>
     <img src={icon} alt="" width="28" height="28" />
-    <span>{action} <strong>{name}</strong></span>
+    {
+      version ? (
+        <span>
+          {short} {name} <strong class="version">{version}</strong>
+        </span>
+      ) : (
+        <span>
+          {action} <strong>{name}</strong>
+        </span>
+      )
+    }
   </a>
 </Option>

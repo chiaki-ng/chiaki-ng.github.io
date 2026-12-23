@@ -1,6 +1,7 @@
 ---
 import switches from '../../devices/switches.webp';
 import Badge from '../Badge.astro';
+import CandidateBadge from '../CandidateBadge.astro';
 import Card from '../Card.astro';
 import DevicePicture from '../DevicePicture.astro';
 import Guide from '../Guide.astro';
@@ -19,9 +20,10 @@ import { versions } from '../../versions';
           store="github"
           href={links.akiraReleases}
           label="Download from GitHub, Switch version"
+          note="Latest"
           version={versions.akira?.stable}
-          candidate={versions.akira?.candidate}
         />
+        <CandidateBadge release={versions.akira?.candidate} platform="Switch" />
         <Badge
           store="hb-app-store"
           href={links.homebrewAppStore}
@@ -39,13 +41,15 @@ import { versions } from '../../versions';
           store="github"
           href={links.akiraOunceReleases}
           label="Download from GitHub, Switch 2 version"
+          note="Latest"
           version={versions.akiraOunce?.stable}
-          candidate={versions.akiraOunce?.candidate}
         />
+        <CandidateBadge release={versions.akiraOunce?.candidate} platform="Switch 2" />
         <Badge
           store="hpak"
           href={links.hpak}
           label="Get it with hpak, a package manager for Switch 2"
+          note="On your console"
           version={versions.hpak}
         />
         <Guide name="Akira" href={links.akiraGuide} />

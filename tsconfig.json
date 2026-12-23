@@ -21,6 +21,7 @@
   },
   "include": [
     ".astro/types.d.ts",
+    "scripts",
     "src",
     "tests"
   ]

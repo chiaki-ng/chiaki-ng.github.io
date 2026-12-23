@@ -1,0 +1,31 @@
+{
+  "chiaki": {
+    "stable": "v1.10.1",
+    "weekly": {
+      "date": "20261221",
+      "href": "https://github.com/chiaki-ng/chiaki-ng/releases/tag/weekly-canary-release-75b46121e5dc667fad7de253c823a439a94b1316",
+      "files": [
+        "chiaki-ng-arm64-debug.flatpak",
+        "chiaki-ng-arm64.flatpak",
+        "chiaki-ng-win_arm64-MSYS2-installer.exe",
+        "chiaki-ng-win_arm64-MSYS2-portable-1.10.1-test-build-75b46121e5dc667fad7de253c823a439a94b1316.zip",
+        "chiaki-ng-x64-debug.flatpak",
+        "chiaki-ng-x64.flatpak",
+        "chiaki-ng.AppImage_arm64",
+        "chiaki-ng.AppImage_x86_64"
+      ]
+    }
+  },
+  "akira": {
+    "stable": "v1.1.0"
+  },
+  "akiraOunce": {
+    "stable": "v1.1.0"
+  },
+  "appStore": "v2.0.0",
+  "flathub": "v1.10.1",
+  "winget": "v1.10.1",
+  "homebrew": "v1.10.1",
+  "hbAppStore": "v1.0.9",
+  "hpak": "v1.0.9"
+}

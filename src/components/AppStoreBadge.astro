@@ -1,18 +1,15 @@
 ---
 import badge from '../artwork/app-store.svg?url';
-import Option from './Option.astro';
 
 interface Props {
   href: string;
-  note?: string;
   version?: string;
 }
 
-const { href, note, version } = Astro.props;
+const { href, version } = Astro.props;
 ---
 
-<Option note={note} version={version}>
-  <a class="badge official" href={href} target="_blank" rel="noopener"
-    ><img src={badge} alt="Download on the App Store" width="144" height="48" /></a
-  >
-</Option>
+<a class="badge app-store" href={href} target="_blank" rel="noopener">
+  <img src={badge} alt="Download on the App Store" width="125" height="48" />
+  {version && <strong class="version">{version}</strong>}
+</a>

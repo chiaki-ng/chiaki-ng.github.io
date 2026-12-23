@@ -11,10 +11,12 @@
     "dev": "astro dev",
     "test": "vitest run",
     "build": "astro sync && tsc && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "versions": "tsx scripts/update-versions.ts"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
+    "tsx": "^4.23.16",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },

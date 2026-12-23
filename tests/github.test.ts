@@ -33,7 +33,7 @@ test('only the newest weekly build is offered and never as a version', () => {
   ];
   expect(GitHub.versions(list, releases.chiaki)).toEqual({
     stable: 'v1.10.1',
-    weekly: { date: '21 Dec', href: 'https://example.test/weekly-canary-release-new', files: ['chiaki-ng.AppImage_x86_64'] },
+    weekly: { date: '20261221', href: 'https://example.test/weekly-canary-release-new', files: ['chiaki-ng.AppImage_x86_64'] },
   });
   expect(GitHub.versions(list, releases.akira)).toEqual({ stable: 'v1.10.1' });
   expect(() => GitHub.versions(list.slice(0, 2), releases.chiaki)).toThrow('no stable release');

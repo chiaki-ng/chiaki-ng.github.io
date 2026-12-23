@@ -1,6 +1,7 @@
 ---
 import windows from '../../devices/windows.webp';
 import Badge from '../Badge.astro';
+import CandidateBadge from '../CandidateBadge.astro';
 import DevicePicture from '../DevicePicture.astro';
 import Guide from '../Guide.astro';
 import TerminalBadge from '../TerminalBadge.astro';
@@ -19,8 +20,8 @@ import { versions } from '../../versions';
       label="Download from GitHub, Windows version"
       note="Installer/Portable"
       version={versions.chiaki?.stable}
-      candidate={versions.chiaki?.candidate}
     />
+    <CandidateBadge release={versions.chiaki?.candidate} platform="Windows" />
     <TerminalBadge note="Winget" version={versions.winget} />
     <WeeklyBadge build={versions.chiaki?.weekly} platform="windows" />
     <Guide name="setup" href={links.setupGuide} />

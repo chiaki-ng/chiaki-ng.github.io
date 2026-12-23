@@ -10,9 +10,9 @@ interface Props {
 const { note, version } = Astro.props;
 ---
 
-<Option note={note} version={version} hidden>
+<Option note={note} hidden>
   <button class="badge terminal" type="button" aria-expanded="false" hidden={!note}>
     <img src={terminal} alt="" width="28" height="28" />
-    <span>Install in <strong>Terminal</strong></span>
+    <span>Install in {version && 'Terminal'} <strong class:list={{ version }}>{version ?? 'Terminal'}</strong></span>
   </button>
 </Option>

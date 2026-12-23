@@ -131,16 +131,6 @@ code {
   margin-inline: 0;
 }
 
-.path .badge.official {
-  margin-inline: 0.25rem;
-}
-
-@media (max-width: 30rem) {
-  .path .badge.official {
-    margin-bottom: 0.25rem;
-  }
-}
-
 .path .guide {
   padding-inline: 0.75rem;
   font-size: 0.875rem;

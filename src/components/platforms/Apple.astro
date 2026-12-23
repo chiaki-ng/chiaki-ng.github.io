@@ -2,6 +2,7 @@
 import apple from '../../devices/apple.webp';
 import AppStoreBadge from '../AppStoreBadge.astro';
 import Badge from '../Badge.astro';
+import CandidateBadge from '../CandidateBadge.astro';
 import Card from '../Card.astro';
 import DevicePicture from '../DevicePicture.astro';
 import Guide from '../Guide.astro';
@@ -22,9 +23,10 @@ import { versions } from '../../versions';
           store="github"
           href={links.chiakiReleases}
           label="Download from GitHub, Mac version"
+          note="DMG"
           version={versions.chiaki?.stable}
-          candidate={versions.chiaki?.candidate}
         />
+        <CandidateBadge release={versions.chiaki?.candidate} platform="Mac" />
         <TerminalBadge note="Homebrew" version={versions.homebrew} />
         <WeeklyBadge build={versions.chiaki?.weekly} platform="mac" />
         <Guide name="setup" href={links.setupGuide} />
@@ -34,7 +36,7 @@ import { versions } from '../../versions';
       <p class="note">iPadOS, iOS or macOS 26 or later</p>
       <p>macOS in <span class="beta">Beta</span> and awaiting review.</p>
       <p class="actions">
-        <AppStoreBadge href={links.appStore} note="iPhone and iPad" version={versions.appStore} />
+        <AppStoreBadge href={links.appStore} version={versions.appStore} />
         <Guide name="Apple" href={links.appleGuide} />
       </p>
     </Card>

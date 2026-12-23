@@ -1,0 +1,23 @@
+---
+import type { Candidate } from '../GitHub';
+import Badge from './Badge.astro';
+
+interface Props {
+  release?: Candidate;
+  platform: string;
+}
+
+const { release, platform } = Astro.props;
+---
+
+{
+  release && (
+    <Badge
+      store="github"
+      href={release.href}
+      label={`Download release candidate ${release.version} from GitHub, ${platform} version`}
+      note="Release candidate"
+      version={release.version}
+    />
+  )
+}
