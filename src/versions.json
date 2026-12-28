@@ -2,15 +2,10 @@
   "chiaki": {
     "stable": "v1.10.1",
     "weekly": {
-      "date": "20261221",
-      "href": "https://github.com/chiaki-ng/chiaki-ng/releases/tag/weekly-canary-release-75b46121e5dc667fad7de253c823a439a94b1316",
+      "date": "20261228",
+      "href": "https://github.com/chiaki-ng/chiaki-ng/releases/tag/weekly-canary-release-def191b43e20712294dea77eab97b6696a145924",
       "files": [
-        "chiaki-ng-arm64-debug.flatpak",
-        "chiaki-ng-arm64.flatpak",
-        "chiaki-ng-win_arm64-MSYS2-installer.exe",
-        "chiaki-ng-win_arm64-MSYS2-portable-1.10.1-test-build-75b46121e5dc667fad7de253c823a439a94b1316.zip",
-        "chiaki-ng-x64-debug.flatpak",
-        "chiaki-ng-x64.flatpak",
+        "chiaki-ng-win_arm64-MSYS2-portable-1.10.1-test-build-def191b43e20712294dea77eab97b6696a145924.zip",
         "chiaki-ng.AppImage_arm64",
         "chiaki-ng.AppImage_x86_64"
       ]
